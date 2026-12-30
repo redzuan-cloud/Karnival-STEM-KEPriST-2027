@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karnival STEM 2027 — Teroka, Cipta & Menang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter untuk kejelasan dan rupa moden -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F5F0; /* Latar belakang neutral lembut seakan kertas (Gaya Reka Bentuk A) */
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px; /* Corak grid titik halus bertemakan teknologi */
+        }
+
+        /* Animasi lembut untuk kad interaktif */
+        .tech-card {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+        }
+        .tech-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.25);
+        }
+
+        /* Animasi denyut status langsung */
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .live-dot {
+            animation: pulse-dot 2s infinite;
+        }
+
+        /* Transisi Modal */
+        .modal-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ========================================== -->
+    <!-- BAR NAVIGASI (Sticky & Mesra Telefon)      -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo / Jenama -->
+            <a href="#utama" class="flex items-center gap-2 font-black text-lg sm:text-xl tracking-tight text-slate-900">
+                <span class="w-8 h-8 rounded-xl bg-slate-900 text-white flex items-center justify-center text-sm shadow-sm">⚡</span>
+                <span>Karnival <span class="text-[#D94E1F]">STEM</span> <span class="text-[#1D63B8]">2027</span></span>
+            </a>
+
+            <!-- Pautan Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#pertandingan" class="hover:text-slate-900 transition-colors">Pertandingan</a>
+                <a href="#hadiah" class="hover:text-slate-900 transition-colors">Hadiah</a>
+                <a href="#aturcara" class="hover:text-slate-900 transition-colors">Atur Cara</a>
+                <a href="#faq" class="hover:text-slate-900 transition-colors">Soalan Lazim</a>
+            </nav>
+
+            <!-- Butang CTA Navigasi -->
+            <button onclick="openRegisterModal()" class="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                Daftar Sekarang
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- BAHAGIAN UTAMA (HERO SECTION)              -->
+    <!-- ========================================== -->
+    <main id="utama" class="flex-1">
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16">
+            <div class="bg-white rounded-[32px] p-6 sm:p-10 shadow-xl border border-slate-200/80 relative overflow-hidden">
+                
+                <!-- Aksen Hiasan Teknologi di bucu -->
+                <div class="hidden sm:block absolute -top-24 -right-24 w-64 h-64 bg-gradient-to-br from-[#1D63B8]/10 via-[#6B38FB]/10 to-[#D94E1F]/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <!-- Pita Penunjuk Langkah (Inspirasi Reka Bentuk A) -->
+                <div class="flex flex-wrap items-center gap-2 mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span> Pendaftaran Dibuka
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">1. Teroka</span>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">2. Cipta</span>
+                    <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">3. Menang</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <p class="text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider mb-2">
+                            Persatuan Sains, Teknologi & Inovasi
+                        </p>
+                        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-[1.1] mb-4">
+                            Karnival <span class="text-[#D94E1F]">STEM</span> <span class="text-[#1D63B8]">2027</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6 max-w-xl">
+                            Platform interaktif berteknologi untuk murid sekolah rendah & menengah mencungkil bakat robotik, AI, sains dan kejuruteraan bersama sokongan ibu bapa.
+                        </p>
+
+                        <!-- Info Tarikh & Tempat (Pil Reka Bentuk A) -->
+                        <div class="flex flex-wrap gap-2.5 mb-7">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-semibold">
+                                <span>📅</span> 15 - 16 Mei 2027
+                            </div>
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-200">
+                                <span>📍</span> Dewan Ulul Albab & Makmal Komputer
+                            </div>
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-200">
+                                <span>⏰</span> 8.30 PG - 5.00 PTG
+                            </div>
+                        </div>
+
+                        <!-- Butang Tindakan Utama -->
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="openRegisterModal()" class="px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-[#D94E1F] text-white font-bold text-sm sm:text-base shadow-lg transition-all active:scale-95 flex items-center gap-2">
+                                <span>Daftar pertandingan</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </button>
+                            <a href="#pertandingan" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm sm:text-base border-2 border-slate-200 transition-all active:scale-95">
+                                Lihat Pertandingan
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kad Kiraan Detik Teknologi -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-[#F4F5F0] rounded-3xl p-5 sm:p-6 border border-slate-200">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Kiraan Detik Karnival</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#1D63B8]/10 text-[#1D63B8]">Langsung</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 text-center" id="countdown-timer">
+                                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                                    <div id="cd-days" class="text-xl sm:text-2xl font-black text-slate-900">00</div>
+                                    <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Hari</div>
+                                </div>
+                                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                                    <div id="cd-hours" class="text-xl sm:text-2xl font-black text-[#D94E1F]">00</div>
+                                    <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Jam</div>
+                                </div>
+                                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                                    <div id="cd-mins" class="text-xl sm:text-2xl font-black text-[#6B38FB]">00</div>
+                                    <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Minit</div>
+                                </div>
+                                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
+                                    <div id="cd-secs" class="text-xl sm:text-2xl font-black text-[#2B8A3E]">00</div>
+                                    <div class="text-[10px] font-bold text-slate-500 uppercase mt-0.5">Saat</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-600 font-medium">
+                                <span>Penyertaan Percuma</span>
+                                <span class="font-bold text-slate-900">5 Kategori Utama</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SENARAI PERTANDINGAN (Grid Blok 2x2)       -->
+        <!-- ========================================== -->
+        <section id="pertandingan" class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                <div>
+                    <p class="text-xs font-bold text-[#1D63B8] uppercase tracking-wider mb-1">Cabaran Interaktif</p>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Senarai Pertandingan</h2>
+                </div>
+
+                <!-- Butang Penapis Kategori -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button onclick="filterCompetitions('semua')" data-filter="semua" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white border border-slate-900 transition-all">
+                        Semua
+                    </button>
+                    <button onclick="filterCompetitions('rendah')" data-filter="rendah" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all">
+                        Sek. Rendah
+                    </button>
+                    <button onclick="filterCompetitions('menengah')" data-filter="menengah" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all">
+                        Sek. Menengah
+                    </button>
+                    <button onclick="filterCompetitions('terbuka')" data-filter="terbuka" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all">
+                        Keluarga
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kad 2x2 Blok Warna (Gaya Reka Bentuk A) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5" id="competition-grid">
+                
+                <!-- Kad 1: Jingga -->
+                <div data-category="rendah" class="comp-card tech-card bg-[#D94E1F] text-white p-6 rounded-3xl flex flex-col justify-between min-h-[210px] cursor-pointer" onclick="openDetailModal('robotik')">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold opacity-90 bg-white/20 px-2.5 py-1 rounded-full">01 • Sek. Rendah</span>
+                            <span class="text-2xl">🤖</span>
+                        </div>
+                        <h3 class="font-black text-xl sm:text-2xl leading-tight mb-2">Robotik Lego</h3>
+                        <p class="text-xs sm:text-sm opacity-95 leading-relaxed">
+                            Cabaran litar pintar dan pengaturcaraan asas untuk murid menyelesaikan halangan automatik.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>👥 2 - 3 orang sekumpulan</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-full">Info lanjut →</span>
+                    </div>
+                </div>
+
+                <!-- Kad 2: Ungu -->
+                <div data-category="terbuka" class="comp-card tech-card bg-[#6B38FB] text-white p-6 rounded-3xl flex flex-col justify-between min-h-[210px] cursor-pointer" onclick="openDetailModal('roket')">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold opacity-90 bg-white/20 px-2.5 py-1 rounded-full">02 • Terbuka / Keluarga</span>
+                            <span class="text-2xl">🚀</span>
+                        </div>
+                        <h3 class="font-black text-xl sm:text-2xl leading-tight mb-2">Roket Air</h3>
+                        <p class="text-xs sm:text-sm opacity-95 leading-relaxed">
+                            Reka bentuk aerodinamik dan pelancaran sasaran tepat yang boleh disertai murid bersama ibu bapa.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>👥 2 orang (Murid + Penjaga)</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-full">Info lanjut →</span>
+                    </div>
+                </div>
+
+                <!-- Kad 3: Biru -->
+                <div data-category="menengah" class="comp-card tech-card bg-[#1D63B8] text-white p-6 rounded-3xl flex flex-col justify-between min-h-[210px] cursor-pointer" onclick="openDetailModal('ai')">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold opacity-90 bg-white/20 px-2.5 py-1 rounded-full">03 • Sek. Menengah</span>
+                            <span class="text-2xl">💡</span>
+                        </div>
+                        <h3 class="font-black text-xl sm:text-2xl leading-tight mb-2">Inovasi AI</h3>
+                        <p class="text-xs sm:text-sm opacity-95 leading-relaxed">
+                            Bina prototaip aplikasi atau penyelesaian masalah harian menggunakan kecerdasan buatan (AI).
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>👥 2 - 4 orang sekumpulan</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-full">Info lanjut →</span>
+                    </div>
+                </div>
+
+                <!-- Kad 4: Hijau -->
+                <div data-category="rendah menengah" class="comp-card tech-card bg-[#2B8A3E] text-white p-6 rounded-3xl flex flex-col justify-between min-h-[210px] cursor-pointer" onclick="openDetailModal('jambatan')">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold opacity-90 bg-white/20 px-2.5 py-1 rounded-full">04 • Rendah & Menengah</span>
+                            <span class="text-2xl">🌉</span>
+                        </div>
+                        <h3 class="font-black text-xl sm:text-2xl leading-tight mb-2">Jambatan Kayu</h3>
+                        <p class="text-xs sm:text-sm opacity-95 leading-relaxed">
+                            Ujian kejuruteraan struktur terbaik menggunakan batang aiskrim untuk menampung bebanan maksimum.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>👥 3 orang sekumpulan</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-full">Info lanjut →</span>
+                    </div>
+                </div>
+
+                <!-- Kad 5: Video AI (Gelap / Siber) -->
+                <div data-category="menengah terbuka" class="comp-card tech-card bg-slate-900 text-white p-6 rounded-3xl flex flex-col justify-between min-h-[210px] cursor-pointer sm:col-span-2" onclick="openDetailModal('video_ai')">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold opacity-90 bg-white/15 px-2.5 py-1 rounded-full">05 • Menengah & Terbuka</span>
+                            <span class="text-2xl">🎬</span>
+                        </div>
+                        <h3 class="font-black text-xl sm:text-2xl leading-tight mb-2">Video AI</h3>
+                        <p class="text-xs sm:text-sm opacity-90 leading-relaxed max-w-2xl">
+                            Hasilkan video pendek kreatif berkonsepkan sains, teknologi atau pendidikan menggunakan alat kecerdasan buatan (AI) di Makmal Komputer.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-bold">
+                        <span>👥 Individu atau 2 orang</span>
+                        <span class="bg-white/15 px-3 py-1.5 rounded-full">Info lanjut →</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- BAHAGIAN HADIAH                            -->
+        <!-- ========================================== -->
+        <section id="hadiah" class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+            <div class="bg-white rounded-[32px] p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <p class="text-xs font-bold text-[#2B8A3E] uppercase tracking-wider mb-1">Pengiktirafan & Ganjaran</p>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">🏆 Hadiah Menarik Menanti</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2">Semua peserta yang hadir akan menerima sijil penyertaan digital peringkat kebangsaan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Tempat Pertama -->
+                    <div class="bg-[#F4F5F0] rounded-2xl p-5 border-2 border-[#D94E1F]/30 text-center tech-card">
+                        <div class="text-3xl mb-2">🥇</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#D94E1F]">Johan</div>
+                        <div class="text-2xl font-black text-slate-900 my-1">RM 200 & Sijil</div>
+                        <p class="text-xs text-slate-600">Wang Tunai RM 200 & Sijil Pencapaian</p>
+                    </div>
+
+                    <!-- Tempat Kedua -->
+                    <div class="bg-[#F4F5F0] rounded-2xl p-5 border border-slate-200 text-center tech-card">
+                        <div class="text-3xl mb-2">🥈</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#1D63B8]">Naib Johan</div>
+                        <div class="text-2xl font-black text-slate-900 my-1">Sijil</div>
+                        <p class="text-xs text-slate-600">Sijil Pencapaian & Cenderahati STEM</p>
+                    </div>
+
+                    <!-- Tempat Ketiga -->
+                    <div class="bg-[#F4F5F0] rounded-2xl p-5 border border-slate-200 text-center tech-card">
+                        <div class="text-3xl mb-2">🥉</div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#2B8A3E]">Tempat Ketiga</div>
+                        <div class="text-2xl font-black text-slate-900 my-1">Sijil</div>
+                        <p class="text-xs text-slate-600">Sijil Pencapaian & Cenderahati STEM</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ATUR CARA & SOALAN LAZIM (INTERAKTIF)      -->
+        <!-- ========================================== -->
+        <section id="aturcara" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Atur Cara Ringkas -->
+            <div class="bg-white rounded-[32px] p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <p class="text-xs font-bold text-[#6B38FB] uppercase tracking-wider mb-1">Jadual Karnival</p>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-5">Atur Cara Ringkas</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex gap-4 items-start">
+                        <span class="px-2.5 py-1 rounded-xl bg-slate-900 text-white text-xs font-bold whitespace-nowrap">08:30 PG</span>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Pendaftaran & Pengambilan Kit</h4>
+                            <p class="text-xs text-slate-600">Di kaunter utama lobi Dewan Ulul Albab & Makmal Komputer.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="px-2.5 py-1 rounded-xl bg-[#D94E1F]/15 text-[#D94E1F] text-xs font-bold whitespace-nowrap">09:30 PG</span>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Perasmian & Pusingan Pertama</h4>
+                            <p class="text-xs text-slate-600">Semua kategori pertandingan bermula serentak.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="px-2.5 py-1 rounded-xl bg-[#1D63B8]/15 text-[#1D63B8] text-xs font-bold whitespace-nowrap">02:00 PTG</span>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Pameran Inovasi & Bengkel AI</h4>
+                            <p class="text-xs text-slate-600">Terbuka kepada ibu bapa dan pengunjung.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="px-2.5 py-1 rounded-xl bg-[#2B8A3E]/15 text-[#2B8A3E] text-xs font-bold whitespace-nowrap">04:00 PTG</span>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-900">Penyampaian Hadiah & Penutup</h4>
+                            <p class="text-xs text-slate-600">Sesi bergambar bersama semua pemenang.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soalan Lazim (Akordion Interaktif) -->
+            <div id="faq" class="bg-white rounded-[32px] p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <p class="text-xs font-bold text-[#D94E1F] uppercase tracking-wider mb-1">Bantuan</p>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-5">Soalan Lazim (FAQ)</h2>
+                
+                <div class="space-y-3" id="faq-container">
+                    <!-- FAQ 1 -->
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left font-bold text-sm text-slate-900 flex items-center justify-between bg-[#F4F5F0]/60 hover:bg-[#F4F5F0] transition-colors">
+                            <span>Adakah penyertaan dikenakan bayaran?</span>
+                            <span class="faq-icon text-slate-500 font-black transition-transform">+</span>
+                        </button>
+                        <div class="faq-answer hidden px-4 py-3 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100">
+                            Tidak, penyertaan adalah <strong>100% percuma</strong> untuk semua murid sekolah dan ibu bapa yang mendaftar awal.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left font-bold text-sm text-slate-900 flex items-center justify-between bg-[#F4F5F0]/60 hover:bg-[#F4F5F0] transition-colors">
+                            <span>Perlukah bawa peralatan sendiri?</span>
+                            <span class="faq-icon text-slate-500 font-black transition-transform">+</span>
+                        </button>
+                        <div class="faq-answer hidden px-4 py-3 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100">
+                            Bagi kategori Jambatan Kayu dan Roket Air, bahan asas disediakan. Untuk Robotik & Inovasi AI, peserta digalakkan membawa komputer riba sendiri.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left font-bold text-sm text-slate-900 flex items-center justify-between bg-[#F4F5F0]/60 hover:bg-[#F4F5F0] transition-colors">
+                            <span>Bolehkah ibu bapa mendaftar bersama anak?</span>
+                            <span class="faq-icon text-slate-500 font-black transition-transform">+</span>
+                        </button>
+                        <div class="faq-answer hidden px-4 py-3 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100">
+                            Ya! Kategori <strong>Roket Air</strong> direka khas untuk gandingan murid bersama ibu bapa atau penjaga.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- KAKI HALAMAN (FOOTER)                      -->
+    <!-- ========================================== -->
+    <footer class="mt-10 bg-white border-t border-slate-200 py-8 px-4 sm:px-6 text-center">
+        <div class="max-w-5xl mx-auto">
+            <p class="font-black text-slate-900 text-lg mb-2">
+                Karnival <span class="text-[#D94E1F]">STEM</span> <span class="text-[#1D63B8]">2027</span>
+            </p>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5">
+                Dewan Ulul Albab & Makmal Komputer • 15 - 16 Mei 2027 • Pertanyaan: urusetia@karnivalstem2027.my
+            </p>
+            <button onclick="openRegisterModal()" class="px-6 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition-all active:scale-95">
+                Daftar pertandingan
+            </button>
+            <p class="text-[11px] text-slate-400 mt-6">© 2027 Persatuan Sains, Teknologi & Inovasi. Hak cipta terpelihara.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: INFO TERPERINCI PERTANDINGAN      -->
+    <!-- ========================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm modal-backdrop">
+        <div class="bg-white rounded-[28px] max-w-md w-full p-6 shadow-2xl border border-slate-200 modal-content relative">
+            <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 transition-colors">
+                ✕
+            </button>
+            
+            <div id="detail-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white bg-[#D94E1F] mb-3">
+                Kategori
+            </div>
+            <h3 id="detail-title" class="text-2xl font-black text-slate-900 mb-2">Tajuk Pertandingan</h3>
+            <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed mb-4">Penerangan</p>
+            
+            <div class="bg-[#F4F5F0] rounded-2xl p-4 mb-5 space-y-2 text-xs sm:text-sm text-slate-700 border border-slate-200">
+                <p><strong>👥 Ahli Kumpulan:</strong> <span id="detail-team">-</span></p>
+                <p><strong>🎯 Sasaran:</strong> <span id="detail-target">-</span></p>
+                <p><strong>🏆 Hadiah Utama:</strong> <span id="detail-prize">-</span></p>
+            </div>
+
+            <div class="flex gap-2.5">
+                <button id="detail-register-btn" class="flex-1 py-3 rounded-2xl bg-slate-900 hover:bg-[#D94E1F] text-white font-bold text-sm transition-all active:scale-95">
+                    Daftar Kategori Ini
+                </button>
+                <button onclick="closeDetailModal()" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: BORANG PENDAFTARAN INTERAKTIF     -->
+    <!-- ========================================== -->
+    <div id="register-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm modal-backdrop">
+        <div class="bg-white rounded-[28px] max-w-md w-full p-6 shadow-2xl border border-slate-200 modal-content relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeRegisterModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 transition-colors">
+                ✕
+            </button>
+
+            <!-- Borang -->
+            <div id="register-form-container">
+                <span class="inline-block px-3 py-1 rounded-full bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider mb-2">
+                    Pendaftaran Percuma
+                </span>
+                <h3 class="text-2xl font-black text-slate-900 mb-1">Daftar pertandingan</h3>
+                <p class="text-xs text-slate-500 mb-5">Isi maklumat ringkas di bawah. Pengesahan akan dipaparkan serta-merta.</p>
+
+                <form id="stem-form" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh Murid / Ketua Kumpulan *</label>
+                        <input type="text" id="input-name" required placeholder="Contoh: Ahmad Daniel bin Razak" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63B8] focus:border-transparent">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Pertandingan *</label>
+                        <select id="input-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+                            <option value="Robotik Lego">01 • Robotik Lego (Sek. Rendah)</option>
+                            <option value="Roket Air">02 • Roket Air (Keluarga / Terbuka)</option>
+                            <option value="Inovasi AI">03 • Inovasi AI (Sek. Menengah)</option>
+                            <option value="Jambatan Kayu">04 • Jambatan Kayu (Rendah & Menengah)</option>
+                            <option value="Video AI">05 • Video AI (Menengah & Terbuka)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">No. Telefon Ibu Bapa *</label>
+                            <input type="tel" id="input-phone" required placeholder="012-3456789" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sekolah *</label>
+                            <input type="text" id="input-school" required placeholder="SK / SMK ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63B8]">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full mt-2 py-3.5 rounded-2xl bg-[#D94E1F] hover:bg-[#c04218] text-white font-bold text-sm shadow-lg transition-all active:scale-95">
+                        Hantar Pendaftaran →
+                    </button>
+                </form>
+            </div>
+
+            <!-- Paparan Kejayaan (Selepas Hantar) -->
+            <div id="register-success" class="hidden text-center py-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                    ✓
+                </div>
+                <h3 class="text-2xl font-black text-slate-900 mb-2">Pendaftaran Berjaya!</h3>
+                <p class="text-sm text-slate-600 mb-4" id="success-message">
+                    Terima kasih! Tempat anda telah direkodkan.
+                </p>
+                <div class="bg-[#F4F5F0] rounded-2xl p-3.5 mb-5 border border-slate-200 text-xs text-slate-700">
+                    Kod Rujukan: <strong id="ref-code" class="text-slate-900 font-black tracking-wider">STEM-2027-XXXX</strong>
+                </div>
+                <button onclick="closeRegisterModal()" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-bold text-sm hover:bg-slate-800 transition-colors">
+                    Selesai & Kembali
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LOGIK INTERAKTIF JAVASCRIPT                -->
+    <!-- ========================================== -->
+    <script>
+        // Data Terperinci Pertandingan
+        const competitionData = {
+            robotik: {
+                badge: "01 • Sek. Rendah",
+                color: "#D94E1F",
+                title: "Robotik Lego",
+                desc: "Peserta perlu membina dan memprogramkan robot Lego untuk menavigasi litar berhalangan serta menyelesaikan misi automatik dalam masa terpantas.",
+                team: "2 hingga 3 orang murid",
+                target: "Murid Tahun 4 hingga Tahun 6",
+                prize: "RM 200 & Sijil"
+            },
+            roket: {
+                badge: "02 • Terbuka / Keluarga",
+                color: "#6B38FB",
+                title: "Roket Air",
+                desc: "Cabaran mereka bentuk roket air dari botol kitar semula dengan prinsip aerodinamik terbaik dan melancarkannya tepat ke zon sasaran.",
+                team: "2 orang (Murid + Ibu/Bapa/Penjaga)",
+                target: "Terbuka kepada semua keluarga",
+                prize: "RM 200 & Sijil"
+            },
+            ai: {
+                badge: "03 • Sek. Menengah",
+                color: "#1D63B8",
+                title: "Inovasi AI",
+                desc: "Murid membangunkan idea atau prototaip berasaskan kecerdasan buatan (AI) untuk membantu komuniti, pendidikan atau alam sekitar.",
+                team: "2 hingga 4 orang murid",
+                target: "Pelajar Tingkatan 1 hingga Tingkatan 5",
+                prize: "RM 200 & Sijil"
+            },
+            jambatan: {
+                badge: "04 • Rendah & Menengah",
+                color: "#2B8A3E",
+                title: "Jambatan Kayu",
+                desc: "Uji kemahiran kejuruteraan struktur dengan membina model jambatan menggunakan batang aiskrim yang mampu menampung beban paling berat.",
+                team: "3 orang murid",
+                target: "Sekolah Rendah & Menengah",
+                prize: "RM 200 & Sijil"
+            },
+            video_ai: {
+                badge: "05 • Menengah & Terbuka",
+                color: "#0F172A",
+                title: "Video AI",
+                desc: "Peserta menghasilkan video pendek kreatif (1 hingga 3 minit) berkonsepkan sains, teknologi atau pendidikan menggunakan alat kecerdasan buatan (AI) di Makmal Komputer.",
+                team: "Individu atau 2 orang",
+                target: "Pelajar Sekolah Menengah & Terbuka",
+                prize: "RM 200 & Sijil"
+            }
+        };
+
+        // 1. Fungsi Kiraan Detik (Countdown) ke 15 Mei 2027
+        function updateCountdown() {
+            const targetDate = new Date("2027-05-15T08:30:00").getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById("cd-days").textContent = String(days).padStart(2, '0');
+                document.getElementById("cd-hours").textContent = String(hours).padStart(2, '0');
+                document.getElementById("cd-mins").textContent = String(mins).padStart(2, '0');
+                document.getElementById("cd-secs").textContent = String(secs).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Fungsi Penapis Kategori Pertandingan
+        function filterCompetitions(category) {
+            const cards = document.querySelectorAll('.comp-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Kemas kini gaya butang aktif
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white border border-slate-900 transition-all";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition-all";
+                }
+            });
+
+            // Tapis kad
+            cards.forEach(card => {
+                const cardCats = card.dataset.category;
+                if (category === 'semua' || cardCats.includes(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 3. Fungsi Akordion Soalan Lazim (FAQ)
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            const isHidden = answer.classList.contains('hidden');
+
+            if (isHidden) {
+                answer.classList.remove('hidden');
+                icon.textContent = '−';
+                icon.classList.add('rotate-180');
+            } else {
+                answer.classList.add('hidden');
+                icon.textContent = '+';
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 4. Fungsi Modal Info Terperinci Pertandingan
+        function openDetailModal(key) {
+            const data = competitionData[key];
+            if (!data) return;
+
+            const badge = document.getElementById('detail-badge');
+            badge.textContent = data.badge;
+            badge.style.backgroundColor = data.color;
+
+            document.getElementById('detail-title').textContent = data.title;
+            document.getElementById('detail-desc').textContent = data.desc;
+            document.getElementById('detail-team').textContent = data.team;
+            document.getElementById('detail-target').textContent = data.target;
+            document.getElementById('detail-prize').textContent = data.prize;
+
+            const regBtn = document.getElementById('detail-register-btn');
+            regBtn.onclick = function() {
+                closeDetailModal();
+                openRegisterModal(data.title);
+            };
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 5. Fungsi Modal Borang Pendaftaran
+        function openRegisterModal(preselectCategory) {
+            document.getElementById('register-form-container').classList.remove('hidden');
+            document.getElementById('register-success').classList.add('hidden');
+            document.getElementById('stem-form').reset();
+
+            if (preselectCategory) {
+                document.getElementById('input-category').value = preselectCategory;
+            }
+
+            const modal = document.getElementById('register-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRegisterModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. Pengendalian Hantar Borang (Tanpa alert)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('input-name').value.trim();
+            const category = document.getElementById('input-category').value;
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('success-message').innerHTML = 
+                `Terima kasih <strong>${name}</strong>! Pendaftaran anda untuk kategori <strong>${category}</strong> telah direkodkan.`;
+            document.getElementById('ref-code').textContent = `STEM-2027-${randomNum}`;
+
+            document.getElementById('register-form-container').classList.add('hidden');
+            document.getElementById('register-success').classList.remove('hidden');
+        }
+
+        // Tutup modal jika pengguna klik di luar kotak modal
+        window.addEventListener('click', function(e) {
+            const detailModal = document.getElementById('detail-modal');
+            const registerModal = document.getElementById('register-modal');
+            if (e.target === detailModal) closeDetailModal();
+            if (e.target === registerModal) closeRegisterModal();
+        });
+    </script>
+</body>
+</html>
